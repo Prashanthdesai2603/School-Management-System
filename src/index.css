@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 
+     * Premium Design System 
+     * Theme: Modern Clean (Royal & Indigo)
+     */
+
+    /* Primary Brand Colors (HSL values for Tailwind consumption) */
+    --primary: 230 85% 60%;
+    --primary-dark: 230 70% 50%;
+    --primary-light: 230 90% 75%;
+    --secondary: 265 85% 65%;
+
+    /* Accent Colors */
+    --accent-teal: 170 80% 45%;
+    --accent-rose: 340 85% 60%;
+    --accent-amber: 35 90% 55%;
+
+    /* Neutral/Grayscale - Cool Tones */
+    --slate-50: 210 40% 98%;
+    --slate-100: 210 40% 96%;
+    --slate-200: 210 20% 90%;
+    --slate-300: 210 15% 80%;
+    --slate-400: 210 10% 60%;
+    --slate-500: 210 10% 45%;
+    --slate-600: 210 15% 30%;
+    --slate-700: 210 20% 20%;
+    --slate-800: 210 25% 15%;
+    --slate-900: 210 30% 10%;
+
+    /* Semantic Colors */
+    --bg-app: var(--slate-50);
+    --bg-surface: 0 0% 100%;
+    --bg-glass: 0 0% 100% / 0.7;
+
+    --text-main: var(--slate-800);
+    --text-body: var(--slate-600);
+    --text-muted: var(--slate-400);
+    --text-inverted: 0 0% 100%;
+
+    /* Spacing & Layout */
+    --radius-xs: 6px;
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 9999px;
+
+    /* Elevation (Shadows) */
+    --shadow-none: none;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md:
+      0 4px 6px -1px rgb(0 0 0 / 0.1),
+      0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg:
+      0 10px 15px -3px rgb(0 0 0 / 0.1),
+      0 4px 6px -4px rgb(0 0 0 / 0.1),
+      0 20px 25px -5px rgb(0 0 0 / 0.05);
+    --shadow-color-primary: 0 10px 40px -10px hsl(var(--primary) / 0.4);
+
+    /* Animations */
+    --ease-spring: cubic-bezier(0.4, 0.0, 0.2, 1);
+  }
+
+  body {
+    @apply bg-[hsl(var(--bg-app))] text-[hsl(var(--text-main))] antialiased;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display text-[hsl(var(--text-main))];
+  }
+}
+
+@layer components {
+
+  /* Glass Button */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-[0.9375rem] font-semibold rounded-[var(--radius-sm)] transition-all duration-200 cursor-pointer border border-transparent outline-none;
+    transition-timing-function: var(--ease-spring);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    @apply text-white shadow-[var(--shadow-color-primary)];
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow:
+      0 20px 40px -10px hsl(var(--primary) / 0.5),
+      0 0 0 1px hsl(var(--text-inverted) / 0.2) inset;
+  }
+
+  /* Cards */
+  .card {
+    background: hsl(var(--bg-surface));
+    @apply rounded-[var(--radius-lg)] p-6 border border-[hsl(var(--slate-100))] shadow-[var(--shadow-md)] relative overflow-hidden transition-all duration-300;
+  }
+
+  .card::before {
+    content: '';
+    @apply absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary opacity-0 transition-opacity duration-300;
+  }
+
+  .card:hover {
+    @apply -translate-y-1 shadow-[var(--shadow-lg)] border-[hsl(var(--slate-200))];
+  }
+
+  .card:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Glassmorphism Utilities */
+  .glass-panel {
+    background: hsl(var(--bg-glass));
+    @apply backdrop-blur-[20px] border border-white/50;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent;
+  }
+
+  /* Input Fields */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-[var(--radius-sm)] border border-[hsl(var(--slate-200))] bg-[hsl(var(--bg-surface))] text-[hsl(var(--text-main))] transition-all duration-200;
+  }
+
+  .input-field:focus {
+    @apply outline-none border-primary ring-4 ring-primary/10;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s var(--ease-spring) forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
